@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>STARÉ SÍDLISKO · 2-izbový byt s balkónom, Prievidza — Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces%3Awght%40500%3B600%3B700&family=Plus%20Jakarta%20Sans%3Awght%40400%3B500%3B600%3B700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --bg:#f5f1ea; --surface:#fffdf9; --ink:#171412; --accent:#b45309; --soft:rgba(180,83,9,0.12); --border:rgba(180,83,9,0.28); }
+    body { background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
+    .font-head { font-family:'Fraunces',Georgia,serif; }
+    .surface { background:var(--surface); border:1px solid rgba(23,20,18,0.12); }
+    .prod-card { background:var(--surface); border-color:rgba(23,20,18,0.12); }
+    .prod-card.active { border-color:var(--accent); box-shadow:0 0 0 2px var(--soft); }
+    .preset.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-10">
+    <header class="surface rounded-3xl p-7 sm:p-11 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-current/10">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold uppercase px-3 py-1 rounded-full" style="background:var(--soft);color:var(--accent);border:1px solid var(--border)">
+            Prievidza · Staré Sídlisko · dlhodobý prenájom
+          </span>
+          <span class="text-xs opacity-75">STARÉ SÍDLISKO · 2-izbový byt s balkónom, Prievidza</span>
+        </div>
+        <a href="https://reality.bazos.sk/inzerat/197484432/2-izbovy-byt-s-balkonom-klimatizaciou-a-parkovanim.php" target="_blank" rel="noopener" class="text-xs font-semibold underline underline-offset-4">Pôvodný inzerát ↗</a>
+      </div>
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-4">
+          <h1 class="font-head text-4xl sm:text-6xl font-semibold leading-[1.05]">Kompletne zariadený 2-izbový byt — stačí sa nasťahovať</h1>
+          <p class="text-base sm:text-lg opacity-85 max-w-2xl">Obývačka, spálňa, kuchyňa aj kúpeľňa so všetkým vybavením. Balkón, klimatizácia a parkovanie pri dome. Mesačný nájom podľa inzerátu: 690 €.</p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#calc" class="px-6 py-3 rounded-full text-sm font-semibold text-white" style="background:var(--accent)">Dohodnúť obhliadku</a>
+            <a href="#inquiry" class="px-6 py-3 rounded-full text-sm font-semibold border border-current/25">Poslať dopyt</a>
+          </div>
+        </div>
+        <div class="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-3">
+          <div class="rounded-2xl p-4 border border-current/10"><div class="font-head text-2xl font-semibold">2 izby</div><div class="text-xs opacity-75">obývačka + spálňa, kompletne zariadené</div></div><div class="rounded-2xl p-4 border border-current/10"><div class="font-head text-2xl font-semibold">690 €</div><div class="text-xs opacity-75">mesačný nájom uvedený v inzeráte</div></div><div class="rounded-2xl p-4 border border-current/10"><div class="font-head text-2xl font-semibold">Balkón + klíma</div><div class="text-xs opacity-75">parkovanie pri dome</div></div>
+        </div>
+      </div>
+    </header>
+    <section class="space-y-4">
+      <h2 class="font-head text-3xl">Rozsah služieb</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+  <button type="button" data-idx="0" onclick="pickItem(0)"
+    class="prod-card text-left rounded-2xl p-6 border transition active">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="text-[11px] uppercase tracking-[0.14em] font-semibold px-2.5 py-1 rounded-full"
+        style="background:rgba(180,83,9,0.12);color:#b45309;border:1px solid rgba(180,83,9,0.28)">Hlavná ponuka</span>
+      <span class="text-xs opacity-75">/ mesiac</span>
+    </div>
+    <h3 class="font-head text-2xl leading-snug">2-izbový byt – kompletne zariadený</h3>
+    <p class="text-sm opacity-85 mt-2 leading-relaxed">Plné vybavenie: nábytok, kuchynské spotrebiče, kúpeľňa, klimatizácia. Byt je pripravený na okamžité užívanie, bez dokupovania zariadenia.</p>
+    <div class="text-xs opacity-70 mt-3">Pre: Páry a pracujúci jednotlivci, ktorí sa potrebujú sťahovať hneď</div>
+    <div class="mt-5 pt-4 border-t border-current/15 flex items-baseline justify-between">
+      <span class="text-xs uppercase tracking-wider opacity-70">od</span>
+      <span class="text-xl font-bold">690 € / / mesiac</span>
+    </div>
+  </button>
+
+  <button type="button" data-idx="1" onclick="pickItem(1)"
+    class="prod-card text-left rounded-2xl p-6 border transition ">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="text-[11px] uppercase tracking-[0.14em] font-semibold px-2.5 py-1 rounded-full"
+        style="background:rgba(180,83,9,0.12);color:#b45309;border:1px solid rgba(180,83,9,0.28)">Vonkajší priestor</span>
+      <span class="text-xs opacity-75">mesiac</span>
+    </div>
+    <h3 class="font-head text-2xl leading-snug">Balkón</h3>
+    <p class="text-sm opacity-85 mt-2 leading-relaxed">Vlastný balkón ako predĺženie obytného priestoru — ranná káva, sušenie prádla, miesto na oddych.</p>
+    <div class="text-xs opacity-70 mt-3">Pre: Ľudí, ktorí nechcú bývať bez súkromného priestoru vonku</div>
+    <div class="mt-5 pt-4 border-t border-current/15 flex items-baseline justify-between">
+      <span class="text-xs uppercase tracking-wider opacity-70">od</span>
+      <span class="text-xl font-bold">690 € / mesiac</span>
+    </div>
+  </button>
+
+  <button type="button" data-idx="2" onclick="pickItem(2)"
+    class="prod-card text-left rounded-2xl p-6 border transition ">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="text-[11px] uppercase tracking-[0.14em] font-semibold px-2.5 py-1 rounded-full"
+        style="background:rgba(180,83,9,0.12);color:#b45309;border:1px solid rgba(180,83,9,0.28)">Komfort</span>
+      <span class="text-xs opacity-75">mesiac</span>
+    </div>
+    <h3 class="font-head text-2xl leading-snug">Klimatizácia</h3>
+    <p class="text-sm opacity-85 mt-2 leading-relaxed">Klimatizačná jednotka v byte — príjemná teplota počas letných mesiacov aj pri práci z domu.</p>
+    <div class="text-xs opacity-70 mt-3">Pre: Prácu na diaľku a domácnosti s citlivosťou na teplo</div>
+    <div class="mt-5 pt-4 border-t border-current/15 flex items-baseline justify-between">
+      <span class="text-xs uppercase tracking-wider opacity-70">od</span>
+      <span class="text-xl font-bold">690 € / mesiac</span>
+    </div>
+  </button>
+
+  <button type="button" data-idx="3" onclick="pickItem(3)"
+    class="prod-card text-left rounded-2xl p-6 border transition ">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="text-[11px] uppercase tracking-[0.14em] font-semibold px-2.5 py-1 rounded-full"
+        style="background:rgba(180,83,9,0.12);color:#b45309;border:1px solid rgba(180,83,9,0.28)">Doprava</span>
+      <span class="text-xs opacity-75">mesiac</span>
+    </div>
+    <h3 class="font-head text-2xl leading-snug">Parkovanie</h3>
+    <p class="text-sm opacity-85 mt-2 leading-relaxed">Možnosť parkovania pri bytovom dome podľa podmienok inzerátu — bez každodenného hľadania miesta na sídlisku.</p>
+    <div class="text-xs opacity-70 mt-3">Pre: Vlastníkov auta, ktorí dochádzajú za prácou</div>
+    <div class="mt-5 pt-4 border-t border-current/15 flex items-baseline justify-between">
+      <span class="text-xs uppercase tracking-wider opacity-70">od</span>
+      <span class="text-xl font-bold">690 € / mesiac</span>
+    </div>
+  </button>
+</div>
+    </section>
+    <section id="calc" class="grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 surface rounded-3xl p-7 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 id="calc-name" class="font-head text-2xl">2-izbový byt – kompletne zariadený</h2>
+          <span id="calc-unit" class="text-xs font-semibold px-3 py-1 rounded-full border border-current/20">/ mesiac</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="qty" class="text-sm font-semibold">Množstvo</label>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="setQty(1)" class="preset px-3 py-1 rounded-full text-xs font-semibold border border-current/20">1</button><button type="button" onclick="setQty(5)" class="preset px-3 py-1 rounded-full text-xs font-semibold border border-current/20">5</button><button type="button" onclick="setQty(10)" class="preset px-3 py-1 rounded-full text-xs font-semibold border border-current/20">10</button><button type="button" onclick="setQty(50)" class="preset px-3 py-1 rounded-full text-xs font-semibold border border-current/20">50</button>
+          </div>
+        </div>
+        <input id="qty" type="number" min="1" value="1" oninput="recalc()" class="w-full px-4 py-3 rounded-2xl border border-current/20 bg-transparent text-lg font-semibold">
+        <div class="rounded-2xl p-5 bg-black/80 text-white flex items-center justify-between">
+          <div id="calc-rate" class="text-sm opacity-80"></div>
+          <div id="calc-total" class="font-head text-3xl font-semibold text-amber-300"></div>
+        </div>
+      </div>
+      <form id="inquiry" onsubmit="sendForm(event)" class="lg:col-span-5 surface rounded-3xl p-7 space-y-3.5">
+        <h2 class="font-head text-2xl">Nezáväzný dopyt</h2>
+        <input required type="text" placeholder="Meno alebo firma" class="w-full px-4 py-3 rounded-2xl border border-current/20 bg-transparent text-sm">
+        <input required type="tel" placeholder="Telefón" class="w-full px-4 py-3 rounded-2xl border border-current/20 bg-transparent text-sm">
+        <textarea rows="3" placeholder="Poznámka alebo termín" class="w-full px-4 py-3 rounded-2xl border border-current/20 bg-transparent text-sm"></textarea>
+        <button type="submit" class="w-full py-3 rounded-full text-sm font-semibold text-white" style="background:var(--accent)">Odoslať dopyt</button>
+        <div id="ok" class="hidden text-xs font-medium text-emerald-600">Demo: dopyt bol zaznamenaný.</div>
+        <div class="text-xs opacity-75">Kontakt z inzerátu: <b>na vyžiadanie</b></div>
+      </form>
+    </section>
+    <section class="grid md:grid-cols-3 gap-5">
+      <div class="surface rounded-2xl p-6"><h3 class="font-head text-xl">Sťahujete sa bez investície do zariadenia</h3><p class="text-sm opacity-85 mt-2">Byt je kompletne zariadený — nábytok, spotrebiče aj kúpeľňa. Nemusíte riešiť dopravu nového nábytku ani týždne čakať na dodávky, prídete s kufrom a bývate.</p></div><div class="surface rounded-2xl p-6"><h3 class="font-head text-xl">Komfort po celý rok</h3><p class="text-sm opacity-85 mt-2">Klimatizácia rieši letné horúčavy a balkón pridáva priestor, ktorý v podnájmoch často chýba. Dve izby zároveň znamenajú oddelenú spálňu od obytnej časti.</p></div><div class="surface rounded-2xl p-6"><h3 class="font-head text-xl">Sídlisko, kde je všetko poruke</h3><p class="text-sm opacity-85 mt-2">Staré Sídlisko v Prievidzi je zaužívaná lokalita s obchodmi, školami a dopravným napojením. Parkovanie pri dome zjednodušuje každodenný režim.</p></div>
+    </section>
+    <section class="surface rounded-3xl p-7 space-y-5">
+      <h2 class="font-head text-3xl">Ako prebieha prenájom</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="border-t-2 pt-3" style="border-color:var(--accent)"><div class="text-xs font-bold opacity-70">01</div><div class="font-head text-xl">Obhliadka bytu</div><p class="text-sm opacity-85 mt-1">Dohodnete si termín a byt si prezriete naživo — zariadenie, dispozíciu, balkón aj možnosti parkovania.</p></div><div class="border-t-2 pt-3" style="border-color:var(--accent)"><div class="text-xs font-bold opacity-70">02</div><div class="font-head text-xl">Dohoda podmienok</div><p class="text-sm opacity-85 mt-1">Na obhliadke si vyjasníte výšku nájmu, zálohy na energie a služby, dĺžku prenájmu a ďalšie podmienky. Všetko sa potvrdzuje písomne.</p></div><div class="border-t-2 pt-3" style="border-color:var(--accent)"><div class="text-xs font-bold opacity-70">03</div><div class="font-head text-xl">Odovzdanie a nasťahovanie</div><p class="text-sm opacity-85 mt-1">Po podpise dohody preberáte kľúče a byt v stave, v akom ste si ho obhliadli — kompletne zariadený a pripravený na bývanie.</p></div>
+      </div>
+    </section>
+    <section class="grid md:grid-cols-3 gap-5">
+      <div class="surface rounded-2xl p-6"><div class="font-semibold">Je byt naozaj kompletne zariadený?</div><p class="text-sm opacity-85 mt-2">Áno, inzerát uvádza kompletne zariadený 2-izbový byt. Presný rozsah vybavenia si potvrdíte pri obhliadke — je to najspoľahlivejší spôsob, ako si overiť každý detail.</p></div><div class="surface rounded-2xl p-6"><div class="font-semibold">Čo je zahrnuté v cene 690 €?</div><p class="text-sm opacity-85 mt-2">Suma 690 € je mesačný nájom uvedený v inzeráte. Výšku záloh na energie a služby a to, čo je v nájme zahrnuté, si potvrďte priamo pri obhliadke — nie je súčasťou zverejnenej ceny.</p></div><div class="surface rounded-2xl p-6"><div class="font-semibold">Ako rýchlo sa dá nasťahovať?</div><p class="text-sm opacity-85 mt-2">Keďže byt je zariadený, odpadá zariaďovanie a čakanie na nábytok. Termín nasťahovania závisí od dohody na obhliadke a od uvoľnenia bytu — dohodnite si obhliadku a všetko si vyjasníte na mieste.</p></div>
+    </section>
+  </div>
+  <script>
+    const items = [{"id":0,"name":"2-izbový byt – kompletne zariadený","price":690,"unit":"/ mesiac","tag":"Hlavná ponuka","desc":"Plné vybavenie: nábytok, kuchynské spotrebiče, kúpeľňa, klimatizácia. Byt je pripravený na okamžité užívanie, bez dokupovania zariadenia.","best_for":"Páry a pracujúci jednotlivci, ktorí sa potrebujú sťahovať hneď"},{"id":1,"name":"Balkón","price":690,"unit":"mesiac","tag":"Vonkajší priestor","desc":"Vlastný balkón ako predĺženie obytného priestoru — ranná káva, sušenie prádla, miesto na oddych.","best_for":"Ľudí, ktorí nechcú bývať bez súkromného priestoru vonku"},{"id":2,"name":"Klimatizácia","price":690,"unit":"mesiac","tag":"Komfort","desc":"Klimatizačná jednotka v byte — príjemná teplota počas letných mesiacov aj pri práci z domu.","best_for":"Prácu na diaľku a domácnosti s citlivosťou na teplo"},{"id":3,"name":"Parkovanie","price":690,"unit":"mesiac","tag":"Doprava","desc":"Možnosť parkovania pri bytovom dome podľa podmienok inzerátu — bez každodenného hľadania miesta na sídlisku.","best_for":"Vlastníkov auta, ktorí dochádzajú za prácou"}];
+    let cur = 0;
+    function pickItem(idx) {
+      if (!items[idx]) return;
+      cur = idx;
+      document.querySelectorAll('.prod-card').forEach((el, i) => el.classList.toggle('active', i === idx));
+      const it = items[idx];
+      document.getElementById('calc-name').textContent = it.name;
+      document.getElementById('calc-unit').textContent = it.unit;
+      recalc();
+    }
+    function setQty(v) {
+      document.getElementById('qty').value = v;
+      document.querySelectorAll('.preset').forEach((b) => b.classList.toggle('active', Number(b.textContent.trim()) === v));
+      recalc();
+    }
+    function recalc() {
+      const it = items[cur] || { price: 0, unit: 'ks' };
+      const q = Math.max(1, Number(document.getElementById('qty').value) || 1);
+      document.getElementById('calc-rate').textContent = it.price > 0 ? (String(it.price).replace('.', ',') + ' € / ' + it.unit) : 'Cena dohodou';
+      document.getElementById('calc-total').textContent = it.price > 0 ? (Math.round(q * it.price).toLocaleString('sk-SK') + ' €') : 'Na mieru';
+    }
+    function sendForm(e) { e.preventDefault(); document.getElementById('ok').classList.remove('hidden'); }
+    recalc();
+  </script>
+</body>
+</html>
