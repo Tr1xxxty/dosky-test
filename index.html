@@ -1,162 +1,390 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="sk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Repas elektrických servoriadení</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space%20Grotesk%3Awght%40500%3B600%3B700&family=Inter%3Awght%40400%3B500%3B600%3B700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staré Rustikálne Dosky | Drevený obklad, THERMO a trámy</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #110e0c; color: #f5f0e8; }
+    .font-serif-display { font-family: 'Cormorant Garamond', serif; }
+    .wood-card { background: rgba(30, 24, 20, 0.9); border: 1px solid rgba(217, 179, 130, 0.16); transition: all 0.2s ease; }
+    .wood-card:hover { border-color: rgba(245, 158, 11, 0.45); transform: translateY(-2px); }
+    .product-active {
+      border-color: #f59e0b !important;
+      background: rgba(45, 34, 24, 0.98) !important;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.5), 0 16px 32px rgba(0,0,0,0.45);
+    }
+    /* Стилизованные текстуры дерева для визуального выбора */
+    .tex-old {
+      background: linear-gradient(125deg, #5c3d28 0%, #3d2718 45%, #6e4a31 100%);
+      position: relative; overflow: hidden;
+    }
+    .tex-thermo {
+      background: linear-gradient(135deg, #3b2216 0%, #24130b 50%, #52301e 100%);
+    }
+    .tex-beam {
+      background: linear-gradient(120deg, #4a3525 0%, #2c1e14 60%, #634630 100%);
+    }
+    .tex-plinth {
+      background: linear-gradient(135deg, #27221f 0%, #141210 55%, #4a3626 100%);
+    }
+    .wood-grain {
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.03) 0px,
+        rgba(255,255,255,0.03) 2px,
+        transparent 2px,
+        transparent 7px
+      );
+    }
+  </style>
 </head>
-<body class="min-h-screen antialiased" style="background:#0e1116;color:#f3f4f6;font-family:'Inter',sans-serif">
-  <main class="max-w-6xl mx-auto px-4 sm:px-8 py-10 space-y-10">
-    <header class="rounded-3xl p-8 sm:p-12 border grid lg:grid-cols-12 gap-8 items-center" style="background:#161b22;border-color:rgba(245,158,11,0.15)">
-       <div class="lg:col-span-7 space-y-4">
-         <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full" style="background:rgba(245,158,11,0.15);color:#f59e0b">Servis a repas servo-pohonov · Michalovce a celé Slovensko</span>
-         <h1 class="text-4xl sm:text-5xl font-semibold leading-tight" style="font-family:'Space Grotesk',serif">Elektrické servoriadenie späť v prevádzke — bez zbytočnej výmeny celku</h1>
-         <p class="text-base sm:text-lg opacity-80">Diagnostika, repas a oživenie elektrických servoriadení a servo-pohonov. Posúdime stav, vymeníme opotrebované diely a pohon vrátime do výroby. Cena dohodou podľa skutočného rozsahu prác.</p>
-         <div class="flex flex-wrap gap-3 pt-2">
-           <a href="#order-box" class="px-6 py-3 rounded-xl text-sm font-semibold text-white" style="background:#f59e0b">Poslať údaje na posúdenie</a>
-           <a href="#interactive" class="px-6 py-3 rounded-xl text-sm font-semibold border border-current/20">Rozsah a sadzby</a>
-         </div>
-       </div>
-       <div class="lg:col-span-5 grid grid-cols-1 gap-3">
-         <div class="p-4 rounded-2xl border border-current/10 flex items-baseline justify-between"><span class="text-xs uppercase tracking-wider opacity-70">lokalita</span><span class="text-2xl font-bold" style="color:#f59e0b">Michalovce 071 01</span></div><div class="p-4 rounded-2xl border border-current/10 flex items-baseline justify-between"><span class="text-xs uppercase tracking-wider opacity-70">odpoveď na objednávku</span><span class="text-2xl font-bold" style="color:#f59e0b">24h</span></div><div class="p-4 rounded-2xl border border-current/10 flex items-baseline justify-between"><span class="text-xs uppercase tracking-wider opacity-70">orientačná sadzba</span><span class="text-2xl font-bold" style="color:#f59e0b">Dohodou</span></div>
-       </div>
-     </header>
+<body class="antialiased selection:bg-amber-500 selection:text-black">
 
-    <section class="grid md:grid-cols-2 gap-5">
-      
-        <article class="rounded-2xl p-6 border space-y-2" style="background:#161b22;border-color:rgba(245,158,11,0.15)">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background:rgba(245,158,11,0.15);color:#f59e0b">Vstupný krok</span>
-            <span class="text-sm font-semibold">Cena dohodou</span>
-          </div>
-          <h2 class="text-xl font-semibold" style="font-family:'Space Grotesk',serif">Diagnostika servoriadenia</h2>
-          <p class="text-sm opacity-80 leading-relaxed">Zmeriame, rozoberieme a pomenujeme príčinu poruchy. Dostanete zoznam zistených závad a odporúčaný postup vrátane toho, čo sa ešte dá opraviť.</p>
-        </article>
-      
-        <article class="rounded-2xl p-6 border space-y-2" style="background:#161b22;border-color:rgba(245,158,11,0.15)">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background:rgba(245,158,11,0.15);color:#f59e0b">Mechanika</span>
-            <span class="text-sm font-semibold">Cena dohodou</span>
-          </div>
-          <h2 class="text-xl font-semibold" style="font-family:'Space Grotesk',serif">Repas mechaniky a ložísk</h2>
-          <p class="text-sm opacity-80 leading-relaxed">Výmena ložísk, tesnení, brzdenie a nastavenie mechanických častí pohonu. Riešime hluk, vôľu, prehrievanie aj únik maziva.</p>
-        </article>
-      
-        <article class="rounded-2xl p-6 border space-y-2" style="background:#161b22;border-color:rgba(245,158,11,0.15)">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background:rgba(245,158,11,0.15);color:#f59e0b">Elektronika</span>
-            <span class="text-sm font-semibold">Cena dohodou</span>
-          </div>
-          <h2 class="text-xl font-semibold" style="font-family:'Space Grotesk',serif">Repas výkonovej elektroniky</h2>
-          <p class="text-sm opacity-80 leading-relaxed">Oprava riadiacej a výkonovej časti servoriadenia — od identifikácie vadných komponentov po oživenie a kontrolu funkcií.</p>
-        </article>
-      
-        <article class="rounded-2xl p-6 border space-y-2" style="background:#161b22;border-color:rgba(245,158,11,0.15)">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background:rgba(245,158,11,0.15);color:#f59e0b">Komplet</span>
-            <span class="text-sm font-semibold">Cena dohodou</span>
-          </div>
-          <h2 class="text-xl font-semibold" style="font-family:'Space Grotesk',serif">Kompletný repas s oživením</h2>
-          <p class="text-sm opacity-80 leading-relaxed">Mechanika aj elektronika v jednom kroku, následné oživenie a zaťažová skúška. Pohon odovzdávame pripravený na montáž do stroja.</p>
-        </article>
-      
-    </section>
-
-    <section id="interactive" class="rounded-3xl p-7 border space-y-5" style="background:#161b22;border-color:rgba(245,158,11,0.15)">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="text-xs uppercase tracking-wider opacity-60">scope_estimator</div>
-          <h2 class="text-2xl font-semibold" style="font-family:'Space Grotesk',serif">Odhad rozsahu repasu</h2>
-        </div>
-        <p class="text-sm opacity-75">Vyberte, čo potrebujete — ukážeme vám orientačný rozsah prác a čo všetko je súčasťou. Konkrétnu cenu potvrdíme po diagnostike, vždy dohodou.</p>
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-[#110e0c]/95 backdrop-blur border-b border-amber-200/10">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <div>
+        <span class="font-serif-display text-2xl font-bold text-amber-200">Staré Rustikálne Dosky</span>
+        <span class="hidden md:inline-block ml-3 text-xs text-amber-400/80 uppercase tracking-widest">BA • ZA • ZV • BB • Celé SR</span>
       </div>
-      <div id="opt-buttons" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-      <div id="opt-detail" class="rounded-2xl p-5 border border-current/15 flex flex-wrap items-center justify-between gap-4"></div>
-    </section>
-
-    <section class="grid md:grid-cols-3 gap-5">
-      
-        <div class="rounded-2xl p-6 border" style="background:#161b22;border-color:rgba(245,158,11,0.15)">
-          <div class="text-xs font-bold" style="color:#f59e0b">01</div>
-          <h3 class="text-lg font-semibold mt-1">Výber úkonu</h3>
-          <p class="text-sm opacity-80 mt-2">Zvolíte typ zákazky alebo rozsah.</p>
-        </div>
-      
-        <div class="rounded-2xl p-6 border" style="background:#161b22;border-color:rgba(245,158,11,0.15)">
-          <div class="text-xs font-bold" style="color:#f59e0b">02</div>
-          <h3 class="text-lg font-semibold mt-1">Potvrdenie termínu</h3>
-          <p class="text-sm opacity-80 mt-2">Upresníme detaily, cenu a dostupnosť.</p>
-        </div>
-      
-        <div class="rounded-2xl p-6 border" style="background:#161b22;border-color:rgba(245,158,11,0.15)">
-          <div class="text-xs font-bold" style="color:#f59e0b">03</div>
-          <h3 class="text-lg font-semibold mt-1">Vykonanie</h3>
-          <p class="text-sm opacity-80 mt-2">Realizácia podľa dohodnutých podmienok.</p>
-        </div>
-      
-    </section>
-
-    <section id="order-box" class="rounded-3xl p-8 border grid lg:grid-cols-12 gap-6 items-center" style="background:#161b22;border-color:#f59e0b">
-      <div class="lg:col-span-7 space-y-2">
-        <div class="text-xs font-semibold uppercase tracking-wider" style="color:#f59e0b">Michalovce 071 01</div>
-        <h2 class="text-3xl font-semibold" style="font-family:'Space Grotesk',serif">Záväzný alebo nezáväzný dopyt na objednávku</h2>
-        <p class="text-sm opacity-80">Vyplňte kontaktné údaje a stručný popis — ozveme sa s termínom a cenou.</p>
-        
+      <div class="flex items-center gap-3">
+        <a href="tel:+421948105229" class="hidden sm:inline-block text-sm text-stone-300 hover:text-amber-200 transition">0948 105 229</a>
+        <a href="#quote" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-sm font-semibold transition">
+          Cenová ponuka
+        </a>
       </div>
-      <form onsubmit="submitOrder(event)" class="lg:col-span-5 space-y-3">
-        <input required type="text" placeholder="Meno alebo firma" class="w-full px-4 py-2.5 rounded-xl border border-current/20 bg-transparent text-sm">
-        <input required type="text" placeholder="Telefón alebo e-mail" class="w-full px-4 py-2.5 rounded-xl border border-current/20 bg-transparent text-sm">
-        <textarea rows="3" placeholder="Popis zákazky, rozsah, lokalita alebo termín" class="w-full px-4 py-2.5 rounded-xl border border-current/20 bg-transparent text-sm"></textarea>
-        <button type="submit" class="w-full py-3 rounded-xl text-sm font-semibold text-white" style="background:#f59e0b">Odoslať objednávku</button>
-        <div id="order-ok" class="hidden text-xs font-medium text-emerald-600">Objednávka bola zaznamenaná.</div>
-      </form>
-    </section>
+    </div>
+  </header>
 
-    <section class="grid md:grid-cols-3 gap-5">
-      
-        <div class="rounded-2xl p-5 border" style="background:#161b22;border-color:rgba(245,158,11,0.15)">
-          <div class="font-semibold text-sm">Ako rýchlo viete nastúpiť?</div>
-          <p class="text-xs opacity-80 mt-2 leading-relaxed">Voľný termín potvrdíme po odoslaní objednávky.</p>
+  <!-- Hero -->
+  <section class="pt-12 pb-10 border-b border-amber-200/10">
+    <div class="max-w-6xl mx-auto px-5 text-center space-y-4">
+      <div class="inline-block px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-medium">
+        Staré smrekové drevo • Hrúbka 20 mm • Dĺžky 100–420 cm • Pero a drážka
+      </div>
+      <h1 class="font-serif-display text-5xl sm:text-6xl font-bold leading-[1.05] text-white max-w-3xl mx-auto">
+        Vyberte si produkt a okamžite spočítajte cenu
+      </h1>
+      <p class="text-stone-400 text-base sm:text-lg max-w-2xl mx-auto">
+        Kliknite na konkrétny typ obkladu alebo doplnku nižšie — kalkulačka sa automaticky prispôsobí vybranému materiálu.
+      </p>
+    </div>
+  </section>
+
+  <!-- Product Picker + Live Calculator -->
+  <section id="catalog" class="py-12">
+    <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left: Visual Product Cards -->
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+
+        <!-- Product 1 -->
+        <button type="button" onclick="selectProduct('obklad')" id="card-obklad" class="wood-card product-active text-left rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-32 tex-old wood-grain p-4 flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur text-[11px] font-medium text-amber-200 border border-white/10">Najpredávanejšie</span>
+              <span class="active-badge px-2 py-0.5 rounded-md bg-amber-500 text-black text-[10px] font-bold uppercase">Vybrané</span>
+            </div>
+            <div class="text-2xl font-bold text-white drop-shadow">od 32 € <span class="text-xs font-normal text-amber-200">/ m²</span></div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-lg text-amber-100">Drevený obklad — Staré drevo</h3>
+              <p class="text-xs text-stone-400 mt-1 leading-relaxed">Slnkom opálené alebo postarené (12–15 r.), kefované, s perodrážkou. Ideálne na steny a stropy.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/5 text-xs">
+              <span class="text-stone-400">20 mm • 100–420 cm</span>
+              <span class="text-amber-400 font-semibold">Vybrať →</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Product 2 -->
+        <button type="button" onclick="selectProduct('thermo')" id="card-thermo" class="wood-card text-left rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-32 tex-thermo wood-grain p-4 flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur text-[11px] font-medium text-amber-200 border border-white/10">Premium</span>
+              <span class="active-badge hidden px-2 py-0.5 rounded-md bg-amber-500 text-black text-[10px] font-bold uppercase">Vybrané</span>
+            </div>
+            <div class="text-2xl font-bold text-white drop-shadow">32,50 € <span class="text-xs font-normal text-amber-200">/ m²</span></div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-lg text-amber-100">THERMO / Parené drevo</h3>
+              <p class="text-xs text-stone-400 mt-1 leading-relaxed">Z vnútornej časti starých smrekových trámov. Výrazná kresba, tepelne upravené, top do chát a apartmánov.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/5 text-xs">
+              <span class="text-stone-400">20 mm • Pero a drážka</span>
+              <span class="text-amber-400 font-semibold">Vybrať →</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Product 3 -->
+        <button type="button" onclick="selectProduct('tramy')" id="card-tramy" class="wood-card text-left rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-32 tex-beam wood-grain p-4 flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur text-[11px] font-medium text-amber-200 border border-white/10">Na mieru</span>
+              <span class="active-badge hidden px-2 py-0.5 rounded-md bg-amber-500 text-black text-[10px] font-bold uppercase">Vybrané</span>
+            </div>
+            <div class="text-2xl font-bold text-white drop-shadow">od 30 € <span class="text-xs font-normal text-amber-200">/ bm</span></div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-lg text-amber-100">Falošné trámy v tvare U</h3>
+              <p class="text-xs text-stone-400 mt-1 leading-relaxed">Rustikálne stropné trámy a obklady nosníkov či konštrukcií vyrobené na presnú mieru.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/5 text-xs">
+              <span class="text-stone-400">Predaj na bežné metre</span>
+              <span class="text-amber-400 font-semibold">Vybrať →</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Product 4 -->
+        <button type="button" onclick="selectProduct('sokle')" id="card-sokle" class="wood-card text-left rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-32 tex-plinth wood-grain p-4 flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur text-[11px] font-medium text-amber-200 border border-white/10">Detail</span>
+              <span class="active-badge hidden px-2 py-0.5 rounded-md bg-amber-500 text-black text-[10px] font-bold uppercase">Vybrané</span>
+            </div>
+            <div class="text-2xl font-bold text-white drop-shadow">od 25 € <span class="text-xs font-normal text-amber-200">/ bm</span></div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-lg text-amber-100">Rustikálne soklové lišty</h3>
+              <p class="text-xs text-stone-400 mt-1 leading-relaxed">Luxusné sokle z pravého starého dreva, aj v prevedení s modernou čiernou lištou.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/5 text-xs">
+              <span class="text-stone-400">Predaj na bežné metre</span>
+              <span class="text-amber-400 font-semibold">Vybrať →</span>
+            </div>
+          </div>
+        </button>
+
+      </div>
+
+      <!-- Right: Dynamic Calculator -->
+      <div class="lg:col-span-5 lg:sticky lg:top-24">
+        <div class="wood-card rounded-3xl p-6 space-y-5 shadow-2xl border-amber-400/25">
+          <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
+            <div>
+              <div class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">Vybraný produkt</div>
+              <h2 id="calc-title" class="font-serif-display text-3xl font-bold text-white leading-tight mt-0.5">Drevený obklad — Staré drevo</h2>
+            </div>
+            <div class="text-right shrink-0">
+              <div id="calc-unit-price" class="text-xl font-bold text-amber-300">32 €</div>
+              <div id="calc-unit-label" class="text-[11px] text-stone-400">za 1 m²</div>
+            </div>
+          </div>
+
+          <p id="calc-desc" class="text-xs text-stone-300 leading-relaxed">
+            Hrúbka 20 mm, dĺžky 100–420 cm, pero a drážka, pripravené na montáž.
+          </p>
+
+          <!-- Quantity Slider & Input -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <label for="calc-qty" class="text-stone-300 font-medium">Množstvo (<span id="qty-unit-text">m²</span>)</label>
+              <div class="flex items-center gap-1.5">
+                <input id="calc-qty-num" type="number" min="1" max="500" value="25" oninput="syncQty(this.value)" class="w-20 bg-[#110e0c] border border-amber-200/25 rounded-lg px-2 py-1 text-right font-bold text-amber-300 text-sm focus:outline-none focus:border-amber-400" />
+                <span id="qty-unit-short" class="text-stone-400">m²</span>
+              </div>
+            </div>
+            <input id="calc-qty" type="range" min="1" max="150" value="25" oninput="syncQty(this.value)" class="w-full accent-amber-500 cursor-pointer" />
+          </div>
+
+          <!-- Extra Options -->
+          <div class="space-y-2.5 pt-1">
+            <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#110e0c] border border-white/10 cursor-pointer hover:border-amber-400/40 transition">
+              <span class="flex items-center gap-2.5 text-xs text-stone-200">
+                <input id="opt-waste" type="checkbox" checked onchange="recalc()" class="accent-amber-500 w-4 h-4" />
+                Odporúčaná rezerva na rezanie (+10 %)
+              </span>
+              <span class="text-[11px] text-amber-300">+10 %</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#110e0c] border border-white/10 cursor-pointer hover:border-amber-400/40 transition">
+              <span class="flex items-center gap-2.5 text-xs text-stone-200">
+                <input id="opt-bulk" type="checkbox" onchange="recalc()" class="accent-amber-500 w-4 h-4" />
+                Väčší odber / chata / hotel (-10 %)
+              </span>
+              <span class="text-[11px] text-emerald-400">zľava</span>
+            </label>
+          </div>
+
+          <!-- Total -->
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 to-transparent border border-amber-400/30">
+            <div class="flex items-baseline justify-between">
+              <span class="text-sm text-stone-300">Orientačná cena spolu:</span>
+              <span id="calc-total" class="text-3xl font-extrabold text-amber-300">880 €</span>
+            </div>
+            <div id="calc-breakdown" class="text-[11px] text-stone-400 mt-1">
+              27,5 m² (vrátane rezervy) × 32 €
+            </div>
+          </div>
+
+          <button type="button" onclick="applyToForm()" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm transition shadow-lg shadow-amber-500/20">
+            Preniesť tento výpočet do dopytu
+          </button>
         </div>
-      
-        <div class="rounded-2xl p-5 border" style="background:#161b22;border-color:rgba(245,158,11,0.15)">
-          <div class="font-semibold text-sm">Je cena vopred pevná?</div>
-          <p class="text-xs opacity-80 mt-2 leading-relaxed">Orientačné položky upresníme podľa reálneho stavu a rozsahu.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Quote Form -->
+  <section id="quote" class="py-14 border-t border-amber-200/10">
+    <div class="max-w-3xl mx-auto px-5">
+      <div class="wood-card rounded-3xl p-8">
+        <h2 class="font-serif-display text-4xl font-bold text-center mb-2">Dopyt a zameranie</h2>
+        <p class="text-stone-400 text-sm text-center mb-6">Pošlite nám výber alebo fotku priestoru — pripravíme presnú ponuku s dopravou po celej SR.</p>
+
+        <form onsubmit="done(event)" class="grid sm:grid-cols-2 gap-4">
+          <input type="text" required placeholder="Meno / firma" class="bg-[#110e0c] border border-amber-200/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400" />
+          <input type="tel" required placeholder="Telefón (+421...)" class="bg-[#110e0c] border border-amber-200/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400" />
+
+          <select class="bg-[#110e0c] border border-amber-200/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400">
+            <option>Región: Bratislava</option>
+            <option>Región: Žilina / Námestovo</option>
+            <option>Región: Zvolen / Banská Bystrica</option>
+            <option>Región: Ružomberok / Celé SR</option>
+          </select>
+
+          <div class="bg-[#110e0c] border border-amber-200/20 rounded-xl px-3.5 py-2.5">
+            <label for="room-photo" class="flex items-center justify-between gap-3 cursor-pointer">
+              <div class="min-w-0">
+                <div class="text-xs font-medium text-amber-200">Foto priestoru alebo výkresu</div>
+                <div id="photo-hint" class="text-[11px] text-stone-400 truncate">Stena, strop, chata alebo pôdorys (JPG, PNG, WEBP)</div>
+              </div>
+              <span class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold">
+                Pridať foto
+              </span>
+            </label>
+            <input id="room-photo" type="file" accept="image/*" onchange="updatePhotoLabel(this)" class="sr-only" />
+          </div>
+
+          <textarea id="form-note" rows="3" placeholder="Rozmery (m², bm), typ dreva, či chcete aj montáž..." class="sm:col-span-2 bg-[#110e0c] border border-amber-200/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400"></textarea>
+
+          <button type="submit" class="sm:col-span-2 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-semibold transition">
+            Odoslať na nacenenie
+          </button>
+        </form>
+        <div id="ok" class="hidden mt-4 p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 text-sm text-center">
+          ✅ Demo: dopyt zaznamenaný.
         </div>
-      
-        <div class="rounded-2xl p-5 border" style="background:#161b22;border-color:rgba(245,158,11,0.15)">
-          <div class="font-semibold text-sm">Robíte aj firemné zákazky?</div>
-          <p class="text-xs opacity-80 mt-2 leading-relaxed">Áno, vybavujeme súkromné aj firemné objednávky.</p>
-        </div>
-      
-    </section>
-  </main>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-8 border-t border-amber-200/10 text-center text-xs text-stone-500">
+    Staré Rustikálne Dosky • 0948 105 229 • Demo ukážka pre Bazoš.sk
+  </footer>
+
   <script>
-    const opts = [{"label":"Diagnostika a posúdenie stavu","note":"Zistenie príčiny poruchy, meranie, správa o stave zariadenia a návrh ďalšieho postupu.","price_hint":"Cena dohodou"},{"label":"Repas mechanickej časti","note":"Ložiská, brzda, tesnenia, hriadeľ a ostatné opotrebované mechanické diely.","price_hint":"Cena dohodou podľa rozsahu"},{"label":"Repas elektroniky a riadiacej časti","note":"Výkonová elektronika, budenie, snímače a konektivita pohonu.","price_hint":"Cena dohodou podľa rozsahu"},{"label":"Kompletný repas s oživením","note":"Mechanika + elektronika, následné oživenie a zaťažová skúška pred odovzdaním.","price_hint":"Cena dohodou podľa rozsahu"}];
-    let idx = 0;
-    const btns = document.getElementById('opt-buttons');
-    const detail = document.getElementById('opt-detail');
-    function renderOpts() {
-      btns.innerHTML = '';
-      opts.forEach((o, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'p-4 rounded-2xl border text-left transition ' + (i === idx ? 'ring-2' : 'opacity-80');
-        b.style.borderColor = i === idx ? '#f59e0b' : 'rgba(128,128,128,0.25)';
-        b.innerHTML = '<div class="font-semibold text-sm">' + (o.label || '') + '</div><div class="text-xs opacity-70 mt-1">' + (o.price_hint || '') + '</div>';
-        b.onclick = () => { idx = i; renderOpts(); renderDetail(); };
-        btns.appendChild(b);
+    const PRODUCTS = {
+      obklad: {
+        title: 'Drevený obklad — Staré drevo',
+        price: 32,
+        unit: 'm²',
+        desc: 'Hrúbka 20 mm, dĺžky 100–420 cm, pero a drážka, kefované a pripravené na montáž.'
+      },
+      thermo: {
+        title: 'THERMO / Parené drevo',
+        price: 32.5,
+        unit: 'm²',
+        desc: 'Tepelne upravené alebo parené smrekové drevo z vnútra starých trámov, výrazná kresba.'
+      },
+      tramy: {
+        title: 'Falošné trámy v tvare U',
+        price: 30,
+        unit: 'bm',
+        desc: 'Dekoratívne stropné trámy a obklady nosníkov vyrobené stolársky na presnú mieru.'
+      },
+      sokle: {
+        title: 'Rustikálne soklové lišty',
+        price: 25,
+        unit: 'bm',
+        desc: 'Masívne rustikálne sokle zo starého dreva, dostupné aj v kombinácii s čiernou lištou.'
+      }
+    };
+
+    let currentKey = 'obklad';
+
+    function selectProduct(key) {
+      currentKey = key;
+      const p = PRODUCTS[key];
+
+      document.querySelectorAll('[id^="card-"]').forEach(card => {
+        card.classList.remove('product-active');
+        card.querySelector('.active-badge').classList.add('hidden');
       });
+
+      const activeCard = document.getElementById('card-' + key);
+      activeCard.classList.add('product-active');
+      activeCard.querySelector('.active-badge').classList.remove('hidden');
+
+      document.getElementById('calc-title').textContent = p.title;
+      document.getElementById('calc-unit-price').textContent = `${p.price.toString().replace('.', ',')} €`;
+      document.getElementById('calc-unit-label').textContent = `za 1 ${p.unit}`;
+      document.getElementById('calc-desc').textContent = p.desc;
+      document.getElementById('qty-unit-text').textContent = p.unit;
+      document.getElementById('qty-unit-short').textContent = p.unit;
+
+      recalc();
     }
-    function renderDetail() {
-      const cur = opts[idx] || {};
-      detail.innerHTML = '<div><div class="font-semibold text-lg">' + (cur.label || '') + '</div><div class="text-sm opacity-80 mt-1">' + (cur.note || '') + '</div></div><div class="text-lg font-bold" style="color:#f59e0b">' + (cur.price_hint || 'Individuálne') + '</div>';
+
+    function syncQty(val) {
+      const n = Math.max(1, Number(val || 1));
+      document.getElementById('calc-qty').value = Math.min(150, n);
+      document.getElementById('calc-qty-num').value = n;
+      recalc();
     }
-    function submitOrder(e) { e.preventDefault(); document.getElementById('order-ok').classList.remove('hidden'); }
-    renderOpts();
-    renderDetail();
+
+    function recalc() {
+      const p = PRODUCTS[currentKey];
+      const qty = Math.max(1, Number(document.getElementById('calc-qty-num').value || 1));
+      const addWaste = document.getElementById('opt-waste').checked;
+      const bulk = document.getElementById('opt-bulk').checked;
+
+      const effectiveQty = addWaste ? qty * 1.1 : qty;
+      let total = effectiveQty * p.price;
+      if (bulk) total *= 0.9;
+
+      document.getElementById('calc-total').textContent = `${Math.round(total).toLocaleString('sk-SK')} €`;
+      const qLabel = effectiveQty.toFixed(effectiveQty % 1 === 0 ? 0 : 1).replace('.', ',');
+      const priceLabel = p.price.toString().replace('.', ',');
+      document.getElementById('calc-breakdown').textContent =
+        `${qLabel} ${p.unit}${addWaste ? ' (vrátane +10 % rezervy)' : ''} × ${priceLabel} €${bulk ? ' • zľava -10 %' : ''}`;
+    }
+
+    function applyToForm() {
+      const p = PRODUCTS[currentKey];
+      const qty = document.getElementById('calc-qty-num').value;
+      const total = document.getElementById('calc-total').textContent;
+      const waste = document.getElementById('opt-waste').checked ? 's rezervou +10 %' : 'bez rezervy';
+      const bulk = document.getElementById('opt-bulk').checked ? ', záujem o zľavu pri väčšom odbere' : '';
+      document.getElementById('form-note').value =
+        `Produkt: ${p.title}\nMnožstvo: ${qty} ${p.unit} (${waste}${bulk})\nOrientačná suma z kalkulačky: ${total}\nMontáž: áno / nie`;
+      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function updatePhotoLabel(input) {
+      const hint = document.getElementById('photo-hint');
+      hint.textContent = input.files && input.files[0]
+        ? `Vybrané: ${input.files[0].name}`
+        : 'Stena, strop, chata alebo pôdorys (JPG, PNG, WEBP)';
+    }
+
+    function done(e) {
+      e.preventDefault();
+      document.getElementById('ok').classList.remove('hidden');
+    }
+
+    recalc();
   </script>
 </body>
 </html>
