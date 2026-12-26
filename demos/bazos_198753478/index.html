@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Novostavba Priekopa — Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces%3Awght%40500%3B600%3B700&family=Plus%20Jakarta%20Sans%3Awght%40400%3B500%3B600%3B700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --bg:#f5f1ea; --surface:#fffdf9; --ink:#171412; --accent:#b45309; --soft:rgba(180,83,9,0.12); --border:rgba(180,83,9,0.28); }
+    body { background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
+    .font-head { font-family:'Fraunces',Georgia,serif; }
+    .surface { background:var(--surface); border:1px solid rgba(23,20,18,0.12); }
+    .prod-card { background:var(--surface); border-color:rgba(23,20,18,0.12); }
+    .prod-card.active { border-color:var(--accent); box-shadow:0 0 0 2px var(--soft); }
+    .preset.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-10">
+    <header class="surface rounded-3xl p-7 sm:p-11 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-current/10">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold uppercase px-3 py-1 rounded-full" style="background:var(--soft);color:var(--accent);border:1px solid var(--border)">
+            Prenájom rodinného domu · Martin – Priekopa
+          </span>
+          <span class="text-xs opacity-75">Novostavba Priekopa</span>
+        </div>
+        <a href="https://reality.bazos.sk/inzerat/198753478/5-izbova-novostavba-dom-na-prenajom-priekopa.php" target="_blank" rel="noopener" class="text-xs font-semibold underline underline-offset-4">Pôvodný inzerát ↗</a>
+      </div>
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-4">
+          <h1 class="font-head text-4xl sm:text-6xl font-semibold leading-[1.05]">5-izbový dom z novostavby na prenájom v Priekope</h1>
+          <p class="text-base sm:text-lg opacity-85 max-w-2xl">Priestranný novostavba dom v lokalite Priekopa v Martine. Mesačný nájom 1 300 €. Obhliadka po dohode s majiteľom.</p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#calc" class="px-6 py-3 rounded-full text-sm font-semibold text-white" style="background:var(--accent)">Dohodnúť obhliadku</a>
+            <a href="#inquiry" class="px-6 py-3 rounded-full text-sm font-semibold border border-current/25">Poslať dopyt</a>
+          </div>
+        </div>
+        <div class="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-3">
+          <div class="rounded-2xl p-4 border border-current/10"><div class="font-head text-2xl font-semibold">5</div><div class="text-xs opacity-75">izieb v novostavbe</div></div><div class="rounded-2xl p-4 border border-current/10"><div class="font-head text-2xl font-semibold">1 300 €</div><div class="text-xs opacity-75">mesačný nájom</div></div><div class="rounded-2xl p-4 border border-current/10"><div class="font-head text-2xl font-semibold">Priekopa</div><div class="text-xs opacity-75">lokalita v Martine</div></div>
+        </div>
+      </div>
+    </header>
+    <section class="space-y-4">
+      <h2 class="font-head text-3xl">Rozsah služieb</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+  <button type="button" data-idx="0" onclick="pickItem(0)"
+    class="prod-card text-left rounded-2xl p-6 border transition active">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="text-[11px] uppercase tracking-[0.14em] font-semibold px-2.5 py-1 rounded-full"
+        style="background:rgba(180,83,9,0.12);color:#b45309;border:1px solid rgba(180,83,9,0.28)">Hlavná ponuka</span>
+      <span class="text-xs opacity-75">mesiac</span>
+    </div>
+    <h3 class="font-head text-2xl leading-snug">5-izbový novostavba dom</h3>
+    <p class="text-sm opacity-85 mt-2 leading-relaxed">Rodinný dom z novostavby v lokalite Priekopa, Martin. Mesačný nájom podľa ceny v ponuke.</p>
+    <div class="text-xs opacity-70 mt-3">Pre: Rodiny hľadajúce dlhodobý prenájom v Martine</div>
+    <div class="mt-5 pt-4 border-t border-current/15 flex items-baseline justify-between">
+      <span class="text-xs uppercase tracking-wider opacity-70">od</span>
+      <span class="text-xl font-bold">1300 € / mesiac</span>
+    </div>
+  </button>
+
+  <button type="button" data-idx="1" onclick="pickItem(1)"
+    class="prod-card text-left rounded-2xl p-6 border transition ">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="text-[11px] uppercase tracking-[0.14em] font-semibold px-2.5 py-1 rounded-full"
+        style="background:rgba(180,83,9,0.12);color:#b45309;border:1px solid rgba(180,83,9,0.28)">Dlhodobo</span>
+      <span class="text-xs opacity-75">podmienky na dohody</span>
+    </div>
+    <h3 class="font-head text-2xl leading-snug">Dlhodobý prenájom</h3>
+    <p class="text-sm opacity-85 mt-2 leading-relaxed">Možnosť dohodnúť podmienky dlhodobého prenájmu priamo s majiteľom.</p>
+    <div class="text-xs opacity-70 mt-3">Pre: Záujemcovia o stabilné bývanie na viac rokov</div>
+    <div class="mt-5 pt-4 border-t border-current/15 flex items-baseline justify-between">
+      <span class="text-xs uppercase tracking-wider opacity-70">od</span>
+      <span class="text-xl font-bold">1300 € / podmienky na dohody</span>
+    </div>
+  </button>
+
+  <button type="button" data-idx="2" onclick="pickItem(2)"
+    class="prod-card text-left rounded-2xl p-6 border transition ">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="text-[11px] uppercase tracking-[0.14em] font-semibold px-2.5 py-1 rounded-full"
+        style="background:rgba(180,83,9,0.12);color:#b45309;border:1px solid rgba(180,83,9,0.28)">Prehliadka</span>
+      <span class="text-xs opacity-75">po dohode</span>
+    </div>
+    <h3 class="font-head text-2xl leading-snug">Obhliadka domu</h3>
+    <p class="text-sm opacity-85 mt-2 leading-relaxed">Prehliadka novostavby a okolia v termíne, ktorý sa dohodne s majiteľom.</p>
+    <div class="text-xs opacity-70 mt-3">Pre: Rozhodovanie pred podpisom nájomnej zmluvy</div>
+    <div class="mt-5 pt-4 border-t border-current/15 flex items-baseline justify-between">
+      <span class="text-xs uppercase tracking-wider opacity-70">od</span>
+      <span class="text-xl font-bold">1300 € / po dohode</span>
+    </div>
+  </button>
+</div>
+    </section>
+    <section id="calc" class="grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 surface rounded-3xl p-7 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 id="calc-name" class="font-head text-2xl">5-izbový novostavba dom</h2>
+          <span id="calc-unit" class="text-xs font-semibold px-3 py-1 rounded-full border border-current/20">mesiac</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="qty" class="text-sm font-semibold">Množstvo</label>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="setQty(1)" class="preset px-3 py-1 rounded-full text-xs font-semibold border border-current/20">1</button><button type="button" onclick="setQty(5)" class="preset px-3 py-1 rounded-full text-xs font-semibold border border-current/20">5</button><button type="button" onclick="setQty(10)" class="preset px-3 py-1 rounded-full text-xs font-semibold border border-current/20">10</button><button type="button" onclick="setQty(50)" class="preset px-3 py-1 rounded-full text-xs font-semibold border border-current/20">50</button>
+          </div>
+        </div>
+        <input id="qty" type="number" min="1" value="1" oninput="recalc()" class="w-full px-4 py-3 rounded-2xl border border-current/20 bg-transparent text-lg font-semibold">
+        <div class="rounded-2xl p-5 bg-black/80 text-white flex items-center justify-between">
+          <div id="calc-rate" class="text-sm opacity-80"></div>
+          <div id="calc-total" class="font-head text-3xl font-semibold text-amber-300"></div>
+        </div>
+      </div>
+      <form id="inquiry" onsubmit="sendForm(event)" class="lg:col-span-5 surface rounded-3xl p-7 space-y-3.5">
+        <h2 class="font-head text-2xl">Nezáväzný dopyt</h2>
+        <input required type="text" placeholder="Meno alebo firma" class="w-full px-4 py-3 rounded-2xl border border-current/20 bg-transparent text-sm">
+        <input required type="tel" placeholder="Telefón" class="w-full px-4 py-3 rounded-2xl border border-current/20 bg-transparent text-sm">
+        <textarea rows="3" placeholder="Poznámka alebo termín" class="w-full px-4 py-3 rounded-2xl border border-current/20 bg-transparent text-sm"></textarea>
+        <button type="submit" class="w-full py-3 rounded-full text-sm font-semibold text-white" style="background:var(--accent)">Odoslať dopyt</button>
+        <div id="ok" class="hidden text-xs font-medium text-emerald-600">Demo: dopyt bol zaznamenaný.</div>
+        <div class="text-xs opacity-75">Kontakt z inzerátu: <b>na vyžiadanie</b></div>
+      </form>
+    </section>
+    <section class="grid md:grid-cols-3 gap-5">
+      <div class="surface rounded-2xl p-6"><h3 class="font-head text-xl">Novostavba</h3><p class="text-sm opacity-85 mt-2">Dom je súčasťou novostavby, čo pri prenájme znamená moderné priestory a menšiu potrebu okamžitých opráv.</p></div><div class="surface rounded-2xl p-6"><h3 class="font-head text-xl">Päť izieb</h3><p class="text-sm opacity-85 mt-2">5-izbové riešenie poskytuje dostatok priestoru pre väčšiu rodinu alebo kombináciu bývania a pracovne.</p></div><div class="surface rounded-2xl p-6"><h3 class="font-head text-xl">Martin – Priekopa</h3><p class="text-sm opacity-85 mt-2">Lokalita Priekopa v Martine spája pokojné rodinné prostredie s dostupnosťou mesta.</p></div>
+    </section>
+    <section class="surface rounded-3xl p-7 space-y-5">
+      <h2 class="font-head text-3xl">Ako prebieha prenájom</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="border-t-2 pt-3" style="border-color:var(--accent)"><div class="text-xs font-bold opacity-70">01</div><div class="font-head text-xl">Kontakt na majiteľa</div><p class="text-sm opacity-85 mt-1">Záujem vyjadríte cez inzerát na Bazoši – majiteľ následne dohodne ďalší postup.</p></div><div class="border-t-2 pt-3" style="border-color:var(--accent)"><div class="text-xs font-bold opacity-70">02</div><div class="font-head text-xl">Obhliadka domu</div><p class="text-sm opacity-85 mt-1">V dohodnutom termíne si prezriete dom, izby a okolie v Priekope.</p></div><div class="border-t-2 pt-3" style="border-color:var(--accent)"><div class="text-xs font-bold opacity-70">03</div><div class="font-head text-xl">Dohoda podmienok</div><p class="text-sm opacity-85 mt-1">Podmienky prenájmu, platby a termín nasťahovania sa dohodnú priamo s majiteľom.</p></div>
+      </div>
+    </section>
+    <section class="grid md:grid-cols-3 gap-5">
+      <div class="surface rounded-2xl p-6"><div class="font-semibold">Aká je cena prenájmu?</div><p class="text-sm opacity-85 mt-2">V ponuke je uvedený mesačný nájom 1 300 €. Ďalšie podmienky si treba dohodnúť s majiteľom.</p></div><div class="surface rounded-2xl p-6"><div class="font-semibold">Kde sa dom nachádza?</div><p class="text-sm opacity-85 mt-2">V lokalite Priekopa v Martine.</p></div><div class="surface rounded-2xl p-6"><div class="font-semibold">Ako si dohodnúť obhliadku?</div><p class="text-sm opacity-85 mt-2">Kontaktujte majiteľa cez inzerát na Bazoši; termín obhliadky sa dohodne individuálne.</p></div>
+    </section>
+  </div>
+  <script>
+    const items = [{"id":0,"name":"5-izbový novostavba dom","price":1300,"unit":"mesiac","tag":"Hlavná ponuka","desc":"Rodinný dom z novostavby v lokalite Priekopa, Martin. Mesačný nájom podľa ceny v ponuke.","best_for":"Rodiny hľadajúce dlhodobý prenájom v Martine"},{"id":1,"name":"Dlhodobý prenájom","price":1300,"unit":"podmienky na dohody","tag":"Dlhodobo","desc":"Možnosť dohodnúť podmienky dlhodobého prenájmu priamo s majiteľom.","best_for":"Záujemcovia o stabilné bývanie na viac rokov"},{"id":2,"name":"Obhliadka domu","price":1300,"unit":"po dohode","tag":"Prehliadka","desc":"Prehliadka novostavby a okolia v termíne, ktorý sa dohodne s majiteľom.","best_for":"Rozhodovanie pred podpisom nájomnej zmluvy"}];
+    let cur = 0;
+    function pickItem(idx) {
+      if (!items[idx]) return;
+      cur = idx;
+      document.querySelectorAll('.prod-card').forEach((el, i) => el.classList.toggle('active', i === idx));
+      const it = items[idx];
+      document.getElementById('calc-name').textContent = it.name;
+      document.getElementById('calc-unit').textContent = it.unit;
+      recalc();
+    }
+    function setQty(v) {
+      document.getElementById('qty').value = v;
+      document.querySelectorAll('.preset').forEach((b) => b.classList.toggle('active', Number(b.textContent.trim()) === v));
+      recalc();
+    }
+    function recalc() {
+      const it = items[cur] || { price: 0, unit: 'ks' };
+      const q = Math.max(1, Number(document.getElementById('qty').value) || 1);
+      document.getElementById('calc-rate').textContent = it.price > 0 ? (String(it.price).replace('.', ',') + ' € / ' + it.unit) : 'Cena dohodou';
+      document.getElementById('calc-total').textContent = it.price > 0 ? (Math.round(q * it.price).toLocaleString('sk-SK') + ' €') : 'Na mieru';
+    }
+    function sendForm(e) { e.preventDefault(); document.getElementById('ok').classList.remove('hidden'); }
+    recalc();
+  </script>
+</body>
+</html>
