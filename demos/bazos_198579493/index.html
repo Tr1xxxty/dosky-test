@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Obchodný priestor / Office — Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space%20Grotesk%3Awght%40500%3B600%3B700&family=Inter%3Awght%40400%3B500%3B600%3B700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --bg:#eef2f6; --surface:#ffffff; --ink:#0f172a; --accent:#0369a1; --soft:rgba(3,105,161,0.12); --border:rgba(3,105,161,0.28); }
+    body { background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; }
+    .font-head { font-family:'Space Grotesk',Georgia,serif; }
+    .surface { background:var(--surface); border:1px solid rgba(23,20,18,0.12); }
+    .prod-card { background:var(--surface); border-color:rgba(23,20,18,0.12); }
+    .prod-card.active { border-color:var(--accent); box-shadow:0 0 0 2px var(--soft); }
+    .preset.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-10">
+    <header class="surface rounded-3xl p-7 sm:p-11 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-current/10">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold uppercase px-3 py-1 rounded-full" style="background:var(--soft);color:var(--accent);border:1px solid var(--border)">
+            Prenájom komerčného priestoru • Košice
+          </span>
+          <span class="text-xs opacity-75">Obchodný priestor / Office</span>
+        </div>
+        <a href="https://reality.bazos.sk/inzerat/198579493/obchodny-priestor-office.php" target="_blank" rel="noopener" class="text-xs font-semibold underline underline-offset-4">Pôvodný inzerát ↗</a>
+      </div>
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-4">
+          <h1 class="font-head text-4xl sm:text-6xl font-semibold leading-[1.05]">Obchodný priestor / Office na prenájom</h1>
+          <p class="text-base sm:text-lg opacity-85 max-w-2xl">Mesačný prenájom za 600 €. Vhodné pre office alebo obchod. Lokalita Košice.</p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#calc" class="px-6 py-3 rounded-full text-sm font-semibold text-white" style="background:var(--accent)">Poslať dopyt</a>
+            <a href="#inquiry" class="px-6 py-3 rounded-full text-sm font-semibold border border-current/25">Poslať dopyt</a>
+          </div>
+        </div>
+        <div class="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-3">
+          <div class="rounded-2xl p-4 border border-current/10"><div class="font-head text-2xl font-semibold">600 €</div><div class="text-xs opacity-75">mesačný prenájom</div></div><div class="rounded-2xl p-4 border border-current/10"><div class="font-head text-2xl font-semibold">Košice</div><div class="text-xs opacity-75">lokalita</div></div><div class="rounded-2xl p-4 border border-current/10"><div class="font-head text-2xl font-semibold">Office</div><div class="text-xs opacity-75">typ priestoru</div></div>
+        </div>
+      </div>
+    </header>
+    <section class="space-y-4">
+      <h2 class="font-head text-3xl">Rozsah služieb</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+  <button type="button" data-idx="0" onclick="pickItem(0)"
+    class="prod-card text-left rounded-2xl p-6 border transition active">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="text-[11px] uppercase tracking-[0.14em] font-semibold px-2.5 py-1 rounded-full"
+        style="background:rgba(3,105,161,0.12);color:#0369a1;border:1px solid rgba(3,105,161,0.28)">Hlavná ponuka</span>
+      <span class="text-xs opacity-75">mesiac</span>
+    </div>
+    <h3 class="font-head text-2xl leading-snug">Obchodný priestor / Office</h3>
+    <p class="text-sm opacity-85 mt-2 leading-relaxed">Priestor pre obchod alebo office v Košiciach. Mesačný prenájom podľa inzerátu.</p>
+    <div class="text-xs opacity-70 mt-3">Pre: Obchod, office, služby</div>
+    <div class="mt-5 pt-4 border-t border-current/15 flex items-baseline justify-between">
+      <span class="text-xs uppercase tracking-wider opacity-70">od</span>
+      <span class="text-xl font-bold">600 € / mesiac</span>
+    </div>
+  </button>
+
+  <button type="button" data-idx="1" onclick="pickItem(1)"
+    class="prod-card text-left rounded-2xl p-6 border transition ">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="text-[11px] uppercase tracking-[0.14em] font-semibold px-2.5 py-1 rounded-full"
+        style="background:rgba(3,105,161,0.12);color:#0369a1;border:1px solid rgba(3,105,161,0.28)">Office</span>
+      <span class="text-xs opacity-75">dohodou</span>
+    </div>
+    <h3 class="font-head text-2xl leading-snug">Kancelária</h3>
+    <p class="text-sm opacity-85 mt-2 leading-relaxed">Možnosť využitia ako kancelária. Podmienky na vyžiadanie.</p>
+    <div class="text-xs opacity-70 mt-3">Pre: Kancelária, tím</div>
+    <div class="mt-5 pt-4 border-t border-current/15 flex items-baseline justify-between">
+      <span class="text-xs uppercase tracking-wider opacity-70">od</span>
+      <span class="text-xl font-bold">600 € / dohodou</span>
+    </div>
+  </button>
+
+  <button type="button" data-idx="2" onclick="pickItem(2)"
+    class="prod-card text-left rounded-2xl p-6 border transition ">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="text-[11px] uppercase tracking-[0.14em] font-semibold px-2.5 py-1 rounded-full"
+        style="background:rgba(3,105,161,0.12);color:#0369a1;border:1px solid rgba(3,105,161,0.28)">Prezentácia</span>
+      <span class="text-xs opacity-75">dohodou</span>
+    </div>
+    <h3 class="font-head text-2xl leading-snug">Showroom</h3>
+    <p class="text-sm opacity-85 mt-2 leading-relaxed">Vhodné pre prezentáciu produktov. Podmienky na vyžiadanie.</p>
+    <div class="text-xs opacity-70 mt-3">Pre: Showroom, predaj</div>
+    <div class="mt-5 pt-4 border-t border-current/15 flex items-baseline justify-between">
+      <span class="text-xs uppercase tracking-wider opacity-70">od</span>
+      <span class="text-xl font-bold">600 € / dohodou</span>
+    </div>
+  </button>
+
+  <button type="button" data-idx="3" onclick="pickItem(3)"
+    class="prod-card text-left rounded-2xl p-6 border transition ">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="text-[11px] uppercase tracking-[0.14em] font-semibold px-2.5 py-1 rounded-full"
+        style="background:rgba(3,105,161,0.12);color:#0369a1;border:1px solid rgba(3,105,161,0.28)">Skladovanie</span>
+      <span class="text-xs opacity-75">dohodou</span>
+    </div>
+    <h3 class="font-head text-2xl leading-snug">Sklad</h3>
+    <p class="text-sm opacity-85 mt-2 leading-relaxed">Možnosť skladovania. Podmienky na vyžiadanie.</p>
+    <div class="text-xs opacity-70 mt-3">Pre: Sklad, logistika</div>
+    <div class="mt-5 pt-4 border-t border-current/15 flex items-baseline justify-between">
+      <span class="text-xs uppercase tracking-wider opacity-70">od</span>
+      <span class="text-xl font-bold">600 € / dohodou</span>
+    </div>
+  </button>
+</div>
+    </section>
+    <section id="calc" class="grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 surface rounded-3xl p-7 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 id="calc-name" class="font-head text-2xl">Obchodný priestor / Office</h2>
+          <span id="calc-unit" class="text-xs font-semibold px-3 py-1 rounded-full border border-current/20">mesiac</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="qty" class="text-sm font-semibold">Množstvo</label>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="setQty(1)" class="preset px-3 py-1 rounded-full text-xs font-semibold border border-current/20">1</button><button type="button" onclick="setQty(5)" class="preset px-3 py-1 rounded-full text-xs font-semibold border border-current/20">5</button><button type="button" onclick="setQty(10)" class="preset px-3 py-1 rounded-full text-xs font-semibold border border-current/20">10</button><button type="button" onclick="setQty(50)" class="preset px-3 py-1 rounded-full text-xs font-semibold border border-current/20">50</button>
+          </div>
+        </div>
+        <input id="qty" type="number" min="1" value="1" oninput="recalc()" class="w-full px-4 py-3 rounded-2xl border border-current/20 bg-transparent text-lg font-semibold">
+        <div class="rounded-2xl p-5 bg-black/80 text-white flex items-center justify-between">
+          <div id="calc-rate" class="text-sm opacity-80"></div>
+          <div id="calc-total" class="font-head text-3xl font-semibold text-amber-300"></div>
+        </div>
+      </div>
+      <form id="inquiry" onsubmit="sendForm(event)" class="lg:col-span-5 surface rounded-3xl p-7 space-y-3.5">
+        <h2 class="font-head text-2xl">Nezáväzný dopyt</h2>
+        <input required type="text" placeholder="Meno alebo firma" class="w-full px-4 py-3 rounded-2xl border border-current/20 bg-transparent text-sm">
+        <input required type="tel" placeholder="Telefón" class="w-full px-4 py-3 rounded-2xl border border-current/20 bg-transparent text-sm">
+        <textarea rows="3" placeholder="Poznámka alebo termín" class="w-full px-4 py-3 rounded-2xl border border-current/20 bg-transparent text-sm"></textarea>
+        <button type="submit" class="w-full py-3 rounded-full text-sm font-semibold text-white" style="background:var(--accent)">Odoslať dopyt</button>
+        <div id="ok" class="hidden text-xs font-medium text-emerald-600">Demo: dopyt bol zaznamenaný.</div>
+        <div class="text-xs opacity-75">Kontakt z inzerátu: <b>na vyžiadanie</b></div>
+      </form>
+    </section>
+    <section class="grid md:grid-cols-3 gap-5">
+      <div class="surface rounded-2xl p-6"><h3 class="font-head text-xl">Lokalita Košice</h3><p class="text-sm opacity-85 mt-2">Priestor sa nachádza v Košiciach, ako uvádza inzerát.</p></div><div class="surface rounded-2xl p-6"><h3 class="font-head text-xl">Pre office aj obchod</h3><p class="text-sm opacity-85 mt-2">Inzerát označuje priestor ako Obchodný priestor / Office, čo umožňuje využitie na podnikanie.</p></div><div class="surface rounded-2xl p-6"><h3 class="font-head text-xl">Jasná cena</h3><p class="text-sm opacity-85 mt-2">Mesačný prenájom je uvedený vo výške 600 €. Presné podmienky je možné overiť pri obhliadke.</p></div>
+    </section>
+    <section class="surface rounded-3xl p-7 space-y-5">
+      <h2 class="font-head text-3xl">Ako to funguje?</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="border-t-2 pt-3" style="border-color:var(--accent)"><div class="text-xs font-bold opacity-70">1</div><div class="font-head text-xl">Dopyt</div><p class="text-sm opacity-85 mt-1">Pošlete nezáväzný dopyt cez formulár alebo platformu Bazoš.sk.</p></div><div class="border-t-2 pt-3" style="border-color:var(--accent)"><div class="text-xs font-bold opacity-70">2</div><div class="font-head text-xl">Obhliadka</div><p class="text-sm opacity-85 mt-1">Dohodneme termín obhliadky priestoru.</p></div><div class="border-t-2 pt-3" style="border-color:var(--accent)"><div class="text-xs font-bold opacity-70">3</div><div class="font-head text-xl">Dohoda</div><p class="text-sm opacity-85 mt-1">Overíme podmienky prenájmu a dohodneme ďalší postup.</p></div>
+      </div>
+    </section>
+    <section class="grid md:grid-cols-3 gap-5">
+      <div class="surface rounded-2xl p-6"><div class="font-semibold">Je cena 600 € konečná?</div><p class="text-sm opacity-85 mt-2">Cena 600 € je uvedená v inzeráte. Presné podmienky a prípadné poplatky je potrebné overiť s inzerentom.</p></div><div class="surface rounded-2xl p-6"><div class="font-semibold">Je priestor vhodný pre kanceláriu?</div><p class="text-sm opacity-85 mt-2">Inzerát uvádza &#39;Obchodný priestor / Office&#39;, takže je pravdepodobne vhodný aj pre kancelárske využitie. Odporúčame overiť pri obhliadke.</p></div><div class="surface rounded-2xl p-6"><div class="font-semibold">Ako môžem získať viac informácií?</div><p class="text-sm opacity-85 mt-2">Kontaktujte inzerenta cez platformu Bazoš.sk, kde je inzerát zverejnený.</p></div>
+    </section>
+  </div>
+  <script>
+    const items = [{"id":0,"name":"Obchodný priestor / Office","price":600,"unit":"mesiac","tag":"Hlavná ponuka","desc":"Priestor pre obchod alebo office v Košiciach. Mesačný prenájom podľa inzerátu.","best_for":"Obchod, office, služby"},{"id":1,"name":"Kancelária","price":600,"unit":"dohodou","tag":"Office","desc":"Možnosť využitia ako kancelária. Podmienky na vyžiadanie.","best_for":"Kancelária, tím"},{"id":2,"name":"Showroom","price":600,"unit":"dohodou","tag":"Prezentácia","desc":"Vhodné pre prezentáciu produktov. Podmienky na vyžiadanie.","best_for":"Showroom, predaj"},{"id":3,"name":"Sklad","price":600,"unit":"dohodou","tag":"Skladovanie","desc":"Možnosť skladovania. Podmienky na vyžiadanie.","best_for":"Sklad, logistika"}];
+    let cur = 0;
+    function pickItem(idx) {
+      if (!items[idx]) return;
+      cur = idx;
+      document.querySelectorAll('.prod-card').forEach((el, i) => el.classList.toggle('active', i === idx));
+      const it = items[idx];
+      document.getElementById('calc-name').textContent = it.name;
+      document.getElementById('calc-unit').textContent = it.unit;
+      recalc();
+    }
+    function setQty(v) {
+      document.getElementById('qty').value = v;
+      document.querySelectorAll('.preset').forEach((b) => b.classList.toggle('active', Number(b.textContent.trim()) === v));
+      recalc();
+    }
+    function recalc() {
+      const it = items[cur] || { price: 0, unit: 'ks' };
+      const q = Math.max(1, Number(document.getElementById('qty').value) || 1);
+      document.getElementById('calc-rate').textContent = it.price > 0 ? (String(it.price).replace('.', ',') + ' € / ' + it.unit) : 'Cena dohodou';
+      document.getElementById('calc-total').textContent = it.price > 0 ? (Math.round(q * it.price).toLocaleString('sk-SK') + ' €') : 'Na mieru';
+    }
+    function sendForm(e) { e.preventDefault(); document.getElementById('ok').classList.remove('hidden'); }
+    recalc();
+  </script>
+</body>
+</html>
